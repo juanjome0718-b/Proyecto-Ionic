@@ -1,0 +1,70 @@
+
+ion-content {
+  // Asegura que el fondo sea el gris suave
+  --background: var(--ion-color-light); 
+}
+
+// Estilo de tarjeta para agrupar los campos del formulario
+.form-card {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  margin: 10px 0;
+  
+  // Quita el borde de los ítems internos
+  ion-item {
+    --border-color: var(--ion-color-light); // Usa un gris muy claro para los separadores
+    --inner-padding-end: 16px;
+  }
+}
+
+/* Estilo para la lista de items */
+ion-list {
+  background: var(--ion-color-light); /* Fondo claro para diferenciar el formulario */
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra suave para que flote */
+}
+
+/* Estilo para los ítems dentro de la lista (ajustes de padding) */
+ion-item {
+  --inner-padding-end: 0;
+  --padding-start: 15px;
+  --detail-icon-opacity: 0.8;
+}
+
+/* Estilo para ion-textarea */
+ion-textarea {
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+}
+
+
+/* Contenedor de la previsualización de la imagen */
+.preview-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+  border: 1px dashed var(--ion-color-medium);
+  border-radius: 10px;
+  background: var(--ion-color-light-tint);
+}
+
+/* Estilo para la imagen de previsualización */
+.preview-image {
+  width: 80%;
+  max-width: 250px;
+  max-height: 200px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 10px auto;
+  border-radius: 12px;
+  border: 1px solid var(--ion-color-light);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+// Estilo para el botón de quitar imagen, para que se vea bien
+.remove-button {
+    --box-shadow: none;
+}

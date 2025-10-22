@@ -1,0 +1,137 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>
+      <ion-icon name="add-circle-outline"></ion-icon> Nueva Tarea
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="saveTask()" [disabled]="!newTask.title">
+        <ion-icon name="save-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Nueva Tarea</ion-title>
+    </ion-toolbar>
+  </ion-header>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  
+  <div class="ion-padding">
+
+    <ion-list lines="full" class="form-card">
+      
+      <ion-item>
+        <ion-input
+          label="Título de la Tarea *"
+          label-placement="floating"
+          color="primary"
+          [(ngModel)]="newTask.title"
+          placeholder="Ej: Llamar al cliente A"
+          required>
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-textarea
+          label="Descripción / Notas"
+          label-placement="floating"
+          rows="3"
+          color="primary"
+          [(ngModel)]="newTask.description"
+          placeholder="Detalles adicionales...">
+        </ion-textarea>
+      </ion-item>
+
+      <ion-item>
+        <ion-select
+          label="Categoría"
+          label-placement="floating"
+          color="primary"
+          [(ngModel)]="newTask.category"
+          interface="popover">
+          
+          <ion-select-option *ngFor="let cat of categories" [value]="cat">
+            {{ cat | titlecase }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item>
+        <ion-select
+          label="Prioridad / Importancia"
+          label-placement="floating"
+          color="primary"
+          [(ngModel)]="newTask.priority"
+          interface="popover">
+          
+          <ion-select-option *ngFor="let prio of priorities" [value]="prio">
+             {{ prio | titlecase }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+      
+      <ion-item lines="none">
+        <ion-toggle 
+          label-placement="start"
+          justify="space-between"
+          color="success"
+          [checked]="newTask.is_completed === 1"
+          (ionChange)="newTask.is_completed = $event.detail.checked ? 1 : 0"
+        >
+          <ion-label>
+            Estado: 
+            <ion-text [color]="newTask.is_completed === 1 ? 'success' : 'medium'">
+              {{ newTask.is_completed === 1 ? 'Completada' : 'Pendiente' }}
+            </ion-text>
+          </ion-label>
+        </ion-toggle>
+      </ion-item>
+    </ion-list>
+    
+    <ion-button
+      expand="block"
+      (click)="selectImage()"
+      fill="outline"
+      color="medium"
+      class="ion-margin-bottom">
+      <ion-icon slot="start" name="image-outline"></ion-icon>
+      Adjuntar Foto / Referencia (Opcional)
+    </ion-button>
+
+    <div *ngIf="newTask.image_url" class="ion-margin-vertical ion-text-center preview-container">
+      <p class="ion-no-margin ion-text-medium">Imagen adjunta:</p>
+      
+      <img
+        [src]="newTask.image_url"
+        alt="Imagen de la tarea"
+        class="preview-image"
+        loading="lazy" />
+      
+      <ion-button
+        size="small"
+        color="danger"
+        (click)="newTask.image_url = ''"
+        class="ion-margin-top remove-button">
+        <ion-icon slot="start" name="close-circle-outline"></ion-icon>
+        Quitar Imagen
+      </ion-button>
+    </div>
+
+    <ion-button
+      expand="block"
+      (click)="saveTask()"
+      [disabled]="!newTask.title"
+      color="primary" 
+      size="large"
+      class="ion-margin-top">
+      <ion-icon slot="start" name="save-outline"></ion-icon>
+      Guardar Tarea
+    </ion-button>
+
+  </div>
+</ion-content>

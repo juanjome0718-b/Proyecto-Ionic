@@ -1,0 +1,15 @@
+.app-logo {
+    // Definimos un tamaño máximo para el logo
+    max-width: 150px; 
+    height: auto;
+    // Centramos la imagen
+    margin: 20px auto 10px; 
+    display: block;
+    // Opcional: añade un poco de redondeo o sombra
+    border-radius: 10px;
+}
+
+// Opcional: Estilo para centrar el contenido de la tarjeta si deseas un diseño más compacto
+ion-card-content {
+    text-align: center;
+}
